@@ -1,0 +1,253 @@
+[
+  {
+    "id": "scout",
+    "title": "On the Off-Policy Teacher in On-Policy Distillation",
+    "short": "SCOUT",
+    "venue": "ICLR 2027",
+    "topic_label": "On-policy distillation",
+    "year": 2027,
+    "topics": [
+      "Post-training"
+    ],
+    "authors": "Langlin Huang*, Hao Liu*, Mononito Goswami, Xinyu Li, Prithwish Jana, Nikos Kanakaris, Patrick Blöbaum, Purak Jain",
+    "summary": "The further a student gets into a solution, the harder it can be for a teacher to finish it correctly. SCOUT trains the teacher on these partial solutions as the student learns.",
+    "detail": "We use reinforcement learning to reward the teacher for completing the student’s reasoning correctly. The student learns from better feedback and improves at both math and coding.",
+    "arxiv": "2609.38360",
+    "project": "https://shrango.github.io/scout/",
+    "figure": "scout.png",
+    "alt": "Figure 2. Comparison of standard on-policy distillation and SCOUT, including the student and teacher updates.",
+    "news": {
+      "name": "SCOUT",
+      "released": "2026-09",
+      "announcement": "With {paper}, we improve {keyword} by adapting the teacher to the student’s partial solutions.",
+      "accepted": "2026-12",
+      "keyword": "on-policy distillation"
+    }
+  },
+  {
+    "id": "hermes",
+    "title": "Hermes: Learning Contextual Reasoning Unlocks Test-Time Scaling",
+    "short": "Hermes",
+    "venue": "ICLR 2027",
+    "topic_label": "Contextual reasoning",
+    "year": 2027,
+    "topics": [
+      "Post-training",
+      "Test-time scaling"
+    ],
+    "authors": "Xinyu Li*, Mononito Goswami*, Hao Liu, Nikos Kanakaris, Langlin Huang, Prithwish Jana, Patrick Blöbaum, Purak Jain",
+    "summary": "Hermes lets models decide when to open a new context window and what to carry forward. Learning these decisions helps models use additional test-time compute more effectively.",
+    "detail": "We combine supervised fine-tuning and reinforcement learning to teach models to adapt their strategy as a solution unfolds. The gains extend to larger inference budgets than those seen during training.",
+    "arxiv": "2609.38332",
+    "project": "https://rachellxy.github.io/blog/2026/hermes",
+    "figure": "hermes.png",
+    "alt": "Figure 1. The Hermes architecture, with branching context windows, digestion, and search.",
+    "news": {
+      "name": "Hermes",
+      "released": "2026-09",
+      "announcement": "In {paper}, we show that training models for {keyword} improves test-time scaling.",
+      "accepted": "2026-12",
+      "keyword": "contextual reasoning"
+    }
+  },
+  {
+    "id": "ptts",
+    "title": "Planned Test-Time Scaling with Coordinated Reasoning Paths",
+    "short": "PTTS",
+    "venue": "ICLR 2027",
+    "topic_label": "Coordinated parallel reasoning",
+    "year": 2027,
+    "topics": [
+      "Test-time scaling",
+      "Post-training"
+    ],
+    "authors": "Xueqing Wu*, Langxing Bai*, Hritik Bansal, Po-Nien Kung, Shuo Li, Hao Liu, Nanyun Peng, Kai-Wei Chang",
+    "summary": "Independent attempts often repeat the same mistake. A planner gives each attempt a different approach to explore.",
+    "detail": "We train the planner with reinforcement learning while keeping the model that solves each problem fixed. Coordinating the plans increases the chance that at least one attempt succeeds.",
+    "arxiv": "2609.27374",
+    "code": "https://github.com/shirley-wu/planned-test-time-scaling",
+    "figure": "ptts.png",
+    "alt": "Figure 1. Repeated sampling and planned test-time scaling, with accuracy and efficiency comparisons on AIME.",
+    "news": {
+      "name": "Planned Test-Time Scaling",
+      "released": "2026-09",
+      "announcement": "We introduce {paper}, a method for {keyword} that assigns each attempt a distinct approach to the same problem.",
+      "accepted": "2026-12",
+      "keyword": "coordinated parallel reasoning"
+    }
+  },
+  {
+    "id": "milo",
+    "title": "MILO: Automated Harness Discovery via Orchestrated Multi-Agent Evolution",
+    "short": "MILO",
+    "venue": "arXiv 2026",
+    "topic_label": "Automated agent harness optimization",
+    "year": 2026,
+    "topics": [
+      "Recursive self-improvement"
+    ],
+    "authors": "Prithwish Jana, Mononito Goswami, Hao Liu, Xinyu Li, Langlin Huang, Zhehui Huang, Zhishen Huang, Patrick Blöbaum, Anoop Deoras, Purak Jain, Nikos Kanakaris, Sahika Genc",
+    "summary": "MILO applies recursive self-improvement to agent design. It uses failed runs and rejected edits to refine both the agent’s harness and the strategy used to improve it.",
+    "detail": "MILO keeps a record of rejected changes so future searches can avoid repeating mistakes. In one experiment, the weakest starting design eventually produced the strongest agent harness.",
+    "arxiv": "2609.38349",
+    "project": "https://jprithwish.github.io/MILO/",
+    "figure": "milo.png",
+    "alt": "Figure 1. MILO’s inner harness evolution loop and outer orchestration loop.",
+    "news": {
+      "name": "MILO",
+      "released": "2026-09",
+      "announcement": "We introduce {paper}, a framework for {keyword} that evolves its own search strategy.",
+      "keyword": "automated agent harness optimization"
+    }
+  },
+  {
+    "id": "gofa",
+    "title": "GOFA: A Generative One-For-All Model for Joint Graph Language Modeling",
+    "venue": "ICLR 2025",
+    "topic_label": "Graph foundation models",
+    "year": 2025,
+    "topics": [
+      "Graph learning"
+    ],
+    "authors": "Lecheng Kong*, Jiarui Feng*, Hao Liu*, Chengsong Huang, Jiaxin Huang, Yixin Chen, Muhan Zhang",
+    "summary": "GOFA interleaves graph and language model layers so that a model can use graph structure to generate free-form answers.",
+    "arxiv": "2407.09709",
+    "code": "https://github.com/JiaruiFeng/GOFA",
+    "figure": "gofa.png",
+    "alt": "GOFA task examples from the paper.",
+    "news": {
+      "name": "GOFA",
+      "accepted": "2025-01"
+    }
+  },
+  {
+    "id": "ofa",
+    "title": "One for All: Towards Training One Graph Model for All Classification Tasks",
+    "venue": "ICLR 2024 · Spotlight",
+    "topic_label": "Graph foundation models",
+    "year": 2024,
+    "topics": [
+      "Graph learning"
+    ],
+    "authors": "Hao Liu*, Jiarui Feng*, Lecheng Kong*, Ningyue Liang, Dacheng Tao, Yixin Chen, Muhan Zhang",
+    "summary": "Representing different prediction tasks in a common format lets one model classify nodes, links, and entire graphs across domains.",
+    "arxiv": "2310.00149",
+    "code": "https://github.com/LechengKong/OneForAll",
+    "slides": "https://haoliu-cola.github.io/assets/pdf/OFA_slides.pdf",
+    "figure": "ofa.png",
+    "alt": "The shared graph classification format used by One for All.",
+    "news": {
+      "name": "One for All",
+      "accepted": "2024-01"
+    }
+  },
+  {
+    "id": "cola",
+    "title": "Graph Contrastive Learning Meets Graph Meta Learning: A Unified Method for Few-shot Node Tasks",
+    "venue": "The Web Conference 2024",
+    "topic_label": "Few-shot graph learning",
+    "year": 2024,
+    "topics": [
+      "Graph learning"
+    ],
+    "authors": "Hao Liu, Jiarui Feng, Lecheng Kong, Dacheng Tao, Yixin Chen, Muhan Zhang",
+    "summary": "COLA connects graph contrastive learning and meta-learning to classify nodes with very few labeled examples.",
+    "arxiv": "2309.10376",
+    "code": "https://github.com/Haoliu-cola/COLA",
+    "figure": "cola.png",
+    "alt": "Overview of COLA for few-shot node classification.",
+    "news": {
+      "name": "COLA",
+      "accepted": "2024-02"
+    }
+  },
+  {
+    "id": "taglas",
+    "title": "TAGLAS: An Atlas of Text-Attributed Graph Datasets in the Era of Large Graph and Language Models",
+    "venue": "arXiv 2024",
+    "topic_label": "Graph benchmarks",
+    "year": 2024,
+    "topics": [
+      "Graph learning"
+    ],
+    "authors": "Jiarui Feng, Hao Liu, Lecheng Kong, Mingfang Zhu, Yixin Chen, Muhan Zhang",
+    "summary": "A shared collection of graph datasets and benchmarks makes it easier to compare models that learn from text and structure.",
+    "arxiv": "2406.14683",
+    "code": "https://github.com/JiaruiFeng/TAGLAS",
+    "figure": "taglas.png",
+    "alt": "Overview of TAGLAS datasets and tasks."
+  },
+  {
+    "id": "tabcontrast",
+    "title": "TabContrast: A Local-Global Level Method for Tabular Contrastive Learning",
+    "venue": "NeurIPS 2023 · TRL Workshop",
+    "topic_label": "Tabular contrastive learning",
+    "year": 2023,
+    "topics": [
+      "Tabular & clinical learning"
+    ],
+    "authors": "Hao Liu, Yixin Chen, Bradley Fritz, Christopher King",
+    "summary": "We study how to choose positive and negative pairs for contrastive learning by clustering examples within subsets of a table’s features.",
+    "paper": "https://openreview.net/forum?id=rSuRu22bbN",
+    "news": {
+      "name": "TabContrast",
+      "accepted": "2023-10",
+      "venue_name": "NeurIPS 2023 Table Representation Learning Workshop",
+      "venue_url": "https://table-representation-learning.github.io/NeurIPS2023/"
+    }
+  },
+  {
+    "id": "taml",
+    "title": "Time Associated Meta Learning for Clinical Prediction",
+    "year": 2023,
+    "topics": [
+      "Tabular & clinical learning"
+    ],
+    "venue": "arXiv 2023",
+    "topic_label": "Clinical prediction",
+    "authors": "Hao Liu, Muhan Zhang, Zehao Dong, Lecheng Kong, Yixin Chen, Bradley Fritz, Dacheng Tao, Christopher King",
+    "summary": "Predicting the same event over different time horizons creates a set of related tasks. We use meta-learning to share information between them when positive examples are scarce.",
+    "arxiv": "2303.02570",
+    "code": "https://github.com/Haoliu-cola/Meta-EHR",
+    "figure": "taml.png",
+    "alt": "Figure 1. Decomposition of clinical prediction into reference and time-associated tasks."
+  },
+  {
+    "id": "mag",
+    "title": "MAG-GNN: Reinforcement Learning Boosted Graph Neural Network",
+    "venue": "NeurIPS 2023",
+    "topic_label": "Reinforcement learning on graphs",
+    "year": 2023,
+    "topics": [
+      "Graph learning"
+    ],
+    "authors": "Lecheng Kong, Jiarui Feng, Hao Liu, Dacheng Tao, Yixin Chen, Muhan Zhang",
+    "summary": "A learned policy chooses informative subgraphs, reducing the need to enumerate them all.",
+    "paper": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/2788b4cdf421e03650868cc4184bfed8-Abstract-Conference.html",
+    "figure": "mag.png",
+    "alt": "Figure 3. The MAG-GNN pipeline for updating node tuples using reinforcement learning.",
+    "news": {
+      "name": "MAG-GNN",
+      "accepted": "2023-09"
+    }
+  },
+  {
+    "id": "fwl",
+    "title": "Extending the Design Space of Graph Neural Networks by Rethinking Folklore Weisfeiler-Lehman",
+    "venue": "NeurIPS 2023",
+    "topic_label": "Graph expressivity",
+    "year": 2023,
+    "topics": [
+      "Graph learning"
+    ],
+    "authors": "Jiarui Feng, Lecheng Kong, Hao Liu, Dacheng Tao, Fuhai Li, Muhan Zhang, Yixin Chen",
+    "summary": "We show how to make graph neural networks more expressive while holding the order of their memory cost fixed.",
+    "paper": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/1cac8326ce3fbe79171db9754211530c-Abstract-Conference.html",
+    "figure": "fwl.png",
+    "alt": "Figure 1. Constructing a neighborhood tuple and the higher-order structures it captures.",
+    "news": {
+      "name": "Rethinking Folklore Weisfeiler-Lehman",
+      "accepted": "2023-09"
+    }
+  }
+]

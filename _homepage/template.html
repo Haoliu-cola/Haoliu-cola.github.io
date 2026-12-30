@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hao Liu · Post-training and AI agents</title>
+<meta name="description" content="Hao Liu, Applied Scientist at AWS in Seattle. Research on post-training, recursive self-improvement, and generalization in language models and graph foundation models.">
+<link rel="icon" href="assets/homepage/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/homepage/style.css">
+<script>
+(() => {
+  const root=document.documentElement, query=new URLSearchParams(location.search);
+  let palette=query.get('palette');
+  try {
+    root.dataset.theme=localStorage.getItem('hao-theme')||'light';
+    if(query.has('compare'))palette=palette||localStorage.getItem('hao-palette');
+  } catch {}
+  root.dataset.palette=['tide-ink', 'tide-glass', 'tide-harbor', 'tide-blue', 'tide-fjord', 'mist', 'dawn', 'heather', 'dune', 'tide', 'quince', 'pacific', 'camellia', 'alpine', 'mosaic', 'dusk', 'orchard', 'linen', 'riviera', 'petal', 'sky', 'klein', 'nocturne', 'navy', 'delft', 'cobalt', 'glacier', 'indigo', 'aegean', 'bordeaux', 'espresso', 'rose', 'terracotta', 'saffron', 'plum', 'jade', 'olive', 'eucalyptus', 'iris', 'slate', 'ink'].includes(palette)?palette:'tide-ink';
+  if(query.has('compare')){root.dataset.preview='true';root.dataset.compare='open'}
+})();
+</script>
+<script src="assets/homepage/site.js" defer></script>
+<script src="assets/homepage/bridges.js" defer></script>
+<script src="assets/homepage/sail.js" defer></script>
+<script src="assets/homepage/puzzle-engine.js" defer></script>
+<script src="assets/homepage/monthly.js" defer></script>
+</head>
+<body id="about">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a href="#about" class="brand" aria-label="Hao Liu home"><span class="mark" aria-hidden="true"></span>Hao Liu</a>
+<nav aria-label="Main navigation" id="navigation"><a href="#about" aria-current="location">About</a><a href="#news">News</a><a href="#publications">Publications</a></nav>
+<div class="controls"><button id="palette-button" type="button" aria-controls="colors" aria-expanded="false" aria-label="Compare color palettes"><span class="swatches" aria-hidden="true"></span><span class="picker-label">Colors</span>{{down}}</button><button id="theme" aria-label="Switch to dark mode">{{moon}}{{sun}}</button><button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation">{{menu}}</button></div>
+</div></header>
+<aside id="colors" aria-label="Choose a color palette">
+<div class="wrap collections" role="group" aria-label="Palette collections">
+<button data-collection="Tide">Tide</button>
+<button data-collection="Soft">Soft</button>
+<button data-collection="Trios">Trios</button>
+<button data-collection="Studio">Studio</button>
+<button data-collection="Blues">Blues</button>
+<button data-collection="Warm">Warm</button>
+<button data-collection="Classic">Classic</button>
+<button data-collection="All">All</button>
+</div>
+<div class="wrap choices" role="group" aria-label="Color palettes">
+<button data-option="tide" data-set="Soft" data-family="Tide"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Tide<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="tide-ink" data-set="Soft" data-family="Tide" data-variant><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Deep Ink<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="tide-glass" data-set="Soft" data-family="Tide" data-variant><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Sea Glass<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="tide-harbor" data-set="Soft" data-family="Tide" data-variant><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Harbor<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="tide-blue" data-set="Soft" data-family="Tide" data-variant><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Blue Hour<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="tide-fjord" data-set="Soft" data-family="Tide" data-variant><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Fjord<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="mist" data-set="Soft"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Mist<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="dawn" data-set="Soft"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Dawn<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="heather" data-set="Soft"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Heather<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="dune" data-set="Soft"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Dune<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="quince" data-set="Soft"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Quince<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="pacific" data-set="Trios"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Pacific<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="camellia" data-set="Trios"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Camellia<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="alpine" data-set="Trios"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Alpine<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="mosaic" data-set="Trios"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Mosaic<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="dusk" data-set="Trios"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Dusk<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="orchard" data-set="Trios"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Orchard<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="linen" data-set="Studio"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Linen</button>
+<button data-option="riviera" data-set="Studio"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Riviera</button>
+<button data-option="petal" data-set="Studio"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Petal</button>
+<button data-option="sky" data-set="Studio"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Sky</button>
+<button data-option="klein" data-set="Studio"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Klein</button>
+<button data-option="nocturne" data-set="Studio"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Nocturne</button>
+<button data-option="navy" data-set="Blues"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Navy</button>
+<button data-option="delft" data-set="Blues"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Delft</button>
+<button data-option="cobalt" data-set="Blues"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Cobalt</button>
+<button data-option="glacier" data-set="Blues"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Glacier</button>
+<button data-option="indigo" data-set="Blues"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Indigo</button>
+<button data-option="aegean" data-set="Blues"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Aegean</button>
+<button data-option="bordeaux" data-set="Warm"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Bordeaux</button>
+<button data-option="espresso" data-set="Warm"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Espresso</button>
+<button data-option="rose" data-set="Warm"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Rose</button>
+<button data-option="terracotta" data-set="Warm"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Terracotta</button>
+<button data-option="saffron" data-set="Warm"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Saffron</button>
+<button data-option="plum" data-set="Warm"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Plum</button>
+<button data-option="jade" data-set="Classic"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Jade</button>
+<button data-option="olive" data-set="Classic"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Olive</button>
+<button data-option="eucalyptus" data-set="Classic"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Eucalyptus</button>
+<button data-option="iris" data-set="Classic"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Iris</button>
+<button data-option="slate" data-set="Classic"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Slate</button>
+<button data-option="ink" data-set="Classic"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Ink</button>
+</div>
+</aside>
+<main id="main">
+<section class="hero" aria-label="About Hao">
+<div class="wrap intro">
+<div class="bio">
+<h1>Hao Liu<span>.</span></h1>
+<div class="position">Applied Scientist at <a href="https://aws.amazon.com/">Amazon Web Services</a></div>
+<p>My research focuses on <a href="#post-training">post-training</a> and <a href="#self-improvement">recursive self-improvement</a> for language models and agents. I study how to derive training signals from successful and failed agent trajectories. My broader goal is to build agents that can evaluate and refine their own reasoning as they encounter new tasks.</p>
+<p>I earned my PhD in Computer Science at Washington University in St. Louis, where I was advised by <a href="https://engineering.washu.edu/faculty/Yixin-Chen.html">Professor Yixin Chen</a>. I developed and trained <a href="https://repository.library.washu.edu/eng_etds/1289/">graph foundation models</a> for few-shot and zero-shot learning, with a focus on multi-task training, self-supervised pretraining, and instruction tuning. Before my PhD, I studied mathematics at Beijing Normal University.</p>
+<div class="contacts">
+
+<a href="mailto:haoliu4221@gmail.com">{{mail}}Email</a><a href="https://scholar.google.com/citations?hl=en&amp;user=yZxKz0wAAAAJ">{{scholar}}Scholar</a><a href="https://github.com/Haoliu-cola">{{github}}GitHub</a><a href="https://www.linkedin.com/in/hao-liu-929016161">{{linkedin}}LinkedIn</a><a class="cv" href="https://haoliu-cola.github.io/assets/pdf/Resume_of_Hao_Liu_03_26.pdf">{{file}}CV</a></div>
+</div>
+<figure class="portrait"><img src="assets/homepage/hao.jpg" width="1000" height="750" alt="Hao Liu outdoors on a sunny day" fetchpriority="high"><figcaption>{{pin}}Seattle, WA</figcaption></figure>
+</div></section>
+<div class="wrap">
+<section class="news block" id="news">
+<div class="heading"><h2>News</h2><button id="more" aria-controls="older" aria-expanded="false"><span>All news</span>{{down}}</button></div>
+<ul class="timeline" id="recent">{{recent_news}}</ul>
+<ul class="timeline" id="older" hidden>{{older_news}}</ul>
+</section>
+<section class="block" id="publications">
+<div class="heading"><h2>Publications</h2><a class="subtle" href="https://scholar.google.com/citations?hl=en&amp;user=yZxKz0wAAAAJ">{{scholar}}Google Scholar</a></div>
+<div class="filters" role="group" aria-label="Filter publications by topic">{{filters}}</div>
+<div class="sr" role="status" id="count"></div>
+<div id="papers">{{papers}}</div>
+<button class="showall" id="showall">View all {{total}} publications {{down}}</button>
+</section>
+<section class="block" id="puzzle" aria-labelledby="pause-title" hidden>
+<div class="heading">
+<h2 id="pause-title">Puzzle Break</h2>
+<div class="pause-links"><button type="button" id="latest" hidden>This month</button>
+<button id="archive-open" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg>Puzzle archive</button></div>
+</div>
+<p class="pause-intro">I love a good logic puzzle, so I’m sharing a new one here each month.</p>
+<section id="monthly" aria-labelledby="edition-name" class="bridges">
+<div class="edition-copy">
+<svg viewBox="0 0 440 176" id="season" aria-hidden="true"></svg>
+<p id="edition-date"></p>
+<h3 id="edition-name"></h3>
+<p id="edition-goal"></p>
+<ul id="edition-rules"></ul>
+</div>
+<div class="bridge-game">
+<div class="bridge-header">
+<div class="bridge-levels" role="group" aria-label="Monthly difficulty">
+<button type="button" data-tier="0" aria-pressed="true">Hard</button>
+<button type="button" data-tier="1" aria-pressed="false">Expert</button>
+</div>
+<span id="monthly-count"></span>
+</div>
+<div id="monthly-board" role="group" aria-label="Monthly board" aria-describedby="edition-goal edition-rules monthly-help"></div>
+<div class="bridge-tools">
+<button type="button" id="monthly-undo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h11a5 5 0 1 1 0 10h-2"/></svg>Undo</button>
+<button type="button" id="monthly-reset"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 1 6"/></svg>Reset</button>
+<button type="button" id="monthly-check"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Check</button>
+</div>
+<p id="monthly-help"></p>
+<p id="monthly-message" role="status" aria-live="polite"></p>
+</div>
+</section>
+<section class="bridges" id="bridge-edition" aria-labelledby="bridges-title" hidden>
+<div class="bridges-copy">
+<svg class="bridge-coast" viewBox="0 19 504 225" aria-hidden="true" focusable="false">
+<defs>
+ <linearGradient id="bridge-fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".14" stop-color="white"/><stop offset=".86" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ <mask id="bridge-coast"><rect width="504" height="270" fill="url(#bridge-fade)"/></mask>
+</defs>
+<g mask="url(#bridge-coast)">
+ <circle cx="110" cy="89" r="31" fill="var(--sun)" opacity=".56"/>
+ <path d="M0 128 40 112 57 116 83 102 97 106 115 103 142 112 176 112 218 141 282 116 306 111 338 86 349 85 360 77 377 82 403 105 450 120 504 110V187H0Z" fill="var(--link)" opacity=".10"/>
+ <path d="M307 111 338 86 349 85 360 77 377 82 404 106 377 92 383 100 359 86 350 94 352 89 337 99 341 91Z" fill="var(--bg)" opacity=".85"/>
+ <path d="M0 157 28 145 53 137 61 140 100 133 140 148 175 137 255 157 326 131 359 120 375 123 401 113 453 122 504 115V188H0Z" fill="var(--ink)" opacity=".09"/>
+ <g fill="var(--ink)" opacity=".31">
+  <path d="M297 187v-22h20v-12h18v-12h4v-6h11v26h8v-23h11v-18h12v24h7v-8h8v51zm99 0v-28h11v-13h7v12h18v-24h11v-13h10v-7h3v7h4v26h10v-16h14v21h20v35z"/>
+  <path d="M419 49 421 73 429 74 432 79 445 82 438 86 433 87 430 93 408 93 405 87 400 86 393 82 406 79 409 74 417 73Z"/>
+  <path d="M409 92Q420 116 403 173H409Q422 118 413 92M429 92Q418 116 435 173H429Q416 118 425 92M418 91h2v74h-2Z"/>
+ </g>
+ <path d="M0 181q52-9 113 2t115 1 103-2 173-2v10H0Z" fill="var(--ink)" opacity=".19"/>
+ <g stroke="var(--ink)" fill="none" stroke-linecap="round" stroke-width="2">
+ <path d="M29 208h65m-32 10h68m-36 11h38m-2 13h48m145-12h65m-21-26h81m-30 10h53M188 253h88m9-12h34m-111-5h45M4 190h496" opacity=".22"/>
+ <path d="M104 53q7-2 12 5 1-7 10-9m8 22q6-2 11 3 1-6 6-7m-15-30q5-1 8 3 1-4 6-6" opacity=".55"/>
+ </g>
+</g>
+<g fill="var(--ink)" opacity=".8">
+<path d="M175 195H269L252 210H190Z"/>
+<path d="M220 190V105L181 190Z" fill="var(--link)"/>
+<path d="M225 190V117L263 190Z" fill="var(--sun)"/>
+<path d="M220 102V88L243 94Z" fill="var(--accent)"/>
+</g></svg>
+<h3 id="bridges-title">Bridges of Puget Sound</h3>
+<p>A game of <em>Hashi</em> inspired by the islands around Seattle.</p>
+<p id="bridge-goal">Connect <strong>all the islands</strong> in one network. Each number tells you how many bridges must touch that island.</p>
+<ul id="bridge-rules">
+<li>Build horizontally or vertically between neighboring islands.</li>
+<li>Use up to two bridges per pair. Bridges can’t cross or pass through an island.</li>
+</ul>
+</div>
+<div class="bridge-game">
+<div class="bridge-header">
+<div class="bridge-levels" role="group" aria-label="Difficulty">
+<button type="button" data-board="0" aria-pressed="true">Hard</button>
+<button type="button" data-board="1" aria-pressed="false">Expert</button>
+</div>
+<span id="bridge-count"></span>
+</div>
+<div class="bridge-board" role="group" aria-label="Island puzzle" aria-describedby="bridge-goal bridge-rules bridge-help" aria-keyshortcuts="Escape">
+<svg id="bridge-map" aria-hidden="true"></svg>
+</div>
+<div class="bridge-tools">
+<button type="button" id="bridge-undo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h11a5 5 0 1 1 0 10h-2"/></svg>Undo</button>
+<button type="button" id="bridge-reset"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 1 6"/></svg>Reset</button>
+<button type="button" id="bridge-check"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Check</button>
+</div>
+<p id="bridge-help">Tap two islands to build. Repeat to double or remove a bridge.</p>
+<p id="bridge-status" role="status" aria-live="polite"></p>
+</div>
+</section>
+<section class="sail" id="boat-edition" aria-labelledby="sail-title" hidden>
+<div class="sail-copy">
+<h3 id="sail-title">One stroke on Puget Sound</h3>
+<p id="sail-intro">Can you trace every line of the sailboat exactly once?</p>
+<p id="sail-status" role="status" aria-live="polite"></p>
+<div class="sail-tools">
+<button id="sail-hint" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M9 15c0-3-3-3-3-7a6 6 0 1 1 12 0c0 4-3 4-3 7z"/></svg>Hint</button>
+<button id="sail-undo" type="button" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12" transform="translate(0 -1)"/></svg>Undo</button>
+<button id="sail-reset" type="button" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 1 6"/></svg>Reset</button>
+</div>
+</div>
+<div class="sail-scene" role="group" aria-label="Sailboat graph" aria-describedby="sail-intro sail-status">
+<svg viewBox="0 0 504 270" aria-hidden="true" focusable="false">
+<defs>
+ <linearGradient id="sail-fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".14" stop-color="white"/><stop offset=".86" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ <mask id="sail-coast"><rect width="504" height="270" fill="url(#sail-fade)"/></mask>
+</defs>
+<g mask="url(#sail-coast)">
+ <circle cx="110" cy="89" r="31" fill="var(--sun)" opacity=".56"/>
+ <path d="M0 128 40 112 57 116 83 102 97 106 115 103 142 112 176 112 218 141 282 116 306 111 338 86 349 85 360 77 377 82 403 105 450 120 504 110V187H0Z" fill="var(--link)" opacity=".10"/>
+ <path d="M307 111 338 86 349 85 360 77 377 82 404 106 377 92 383 100 359 86 350 94 352 89 337 99 341 91Z" fill="var(--bg)" opacity=".85"/>
+ <path d="M0 157 28 145 53 137 61 140 100 133 140 148 175 137 255 157 326 131 359 120 375 123 401 113 453 122 504 115V188H0Z" fill="var(--ink)" opacity=".09"/>
+ <g fill="var(--ink)" opacity=".31">
+  <path d="M297 187v-22h20v-12h18v-12h4v-6h11v26h8v-23h11v-18h12v24h7v-8h8v51zm99 0v-28h11v-13h7v12h18v-24h11v-13h10v-7h3v7h4v26h10v-16h14v21h20v35z"/>
+  <path d="M419 49 421 73 429 74 432 79 445 82 438 86 433 87 430 93 408 93 405 87 400 86 393 82 406 79 409 74 417 73Z"/>
+  <path d="M409 92Q420 116 403 173H409Q422 118 413 92M429 92Q418 116 435 173H429Q416 118 425 92M418 91h2v74h-2Z"/>
+ </g>
+ <path d="M0 181q52-9 113 2t115 1 103-2 173-2v10H0Z" fill="var(--ink)" opacity=".19"/>
+ <g stroke="var(--ink)" fill="none" stroke-linecap="round" stroke-width="2">
+ <path d="M29 208h65m-32 10h68m-36 11h38m-2 13h48m145-12h65m-21-26h81m-30 10h53M188 253h88m9-12h34m-111-5h45M4 190h496" opacity=".22"/>
+ <path d="M104 53q7-2 12 5 1-7 10-9m8 22q6-2 11 3 1-6 6-7m-15-30q5-1 8 3 1-4 6-6" opacity=".55"/>
+ </g>
+</g>
+<path fill="var(--bg)" d="M92 167 183 76 228 167V32L364 167 314 222H142Z"/>
+<path class="sail-cloth" d="M92 167 183 76 228 167Z" fill="var(--support,var(--link))"/>
+<path class="sail-cloth" d="M228 167 228 32 364 167Z" fill="var(--base,var(--ink))"/>
+<path class="sail-hull" d="M92 167H364L314 222H142Z" fill="var(--sun)"/>
+<g id="sail-lines"></g>
+</svg>
+</div>
+</section>
+<dialog id="archive" aria-labelledby="archive-title">
+<div class="heading"><h3 id="archive-title">Puzzle archive</h3><button type="button" id="archive-close" aria-label="Close archive">{{close}}</button></div>
+<div id="edition-list"></div>
+<p class="archive-note">Progress is saved in this browser.</p>
+</dialog>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><div><h2>Get in touch</h2><p>I’m always happy to talk about post-training, agents, and learning from experience.</p><a href="mailto:haoliu4221@gmail.com">haoliu4221@gmail.com</a></div><div class="end">© Hao Liu · Seattle, WA</div></div></footer>
+<dialog id="dialog" aria-labelledby="dialog-heading"><div class="heading"><h3 id="dialog-heading">Paper</h3><button aria-label="Close dialog" id="close">{{close}}</button></div><div id="contents"></div></dialog>
+</body></html>

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hao Liu · Post-training and AI agents</title>
+<meta name="description" content="Hao Liu, Applied Scientist at AWS in Seattle. Research on post-training, recursive self-improvement, and generalization in language models and graph foundation models.">
+<link rel="icon" href="assets/homepage/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/homepage/style.css">
+<script>
+(() => {
+  const root=document.documentElement, query=new URLSearchParams(location.search);
+  let palette=query.get('palette');
+  try {
+    root.dataset.theme=localStorage.getItem('hao-theme')||'light';
+    if(query.has('compare'))palette=palette||localStorage.getItem('hao-palette');
+  } catch {}
+  root.dataset.palette=['tide-ink', 'tide-glass', 'tide-harbor', 'tide-blue', 'tide-fjord', 'mist', 'dawn', 'heather', 'dune', 'tide', 'quince', 'pacific', 'camellia', 'alpine', 'mosaic', 'dusk', 'orchard', 'linen', 'riviera', 'petal', 'sky', 'klein', 'nocturne', 'navy', 'delft', 'cobalt', 'glacier', 'indigo', 'aegean', 'bordeaux', 'espresso', 'rose', 'terracotta', 'saffron', 'plum', 'jade', 'olive', 'eucalyptus', 'iris', 'slate', 'ink'].includes(palette)?palette:'tide-ink';
+  if(query.has('compare')){root.dataset.preview='true';root.dataset.compare='open'}
+})();
+</script>
+<script src="assets/homepage/site.js" defer></script>
+<script src="assets/homepage/bridges.js" defer></script>
+<script src="assets/homepage/sail.js" defer></script>
+<script src="assets/homepage/puzzle-engine.js" defer></script>
+<script src="assets/homepage/monthly.js" defer></script>
+</head>
+<body id="about">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a href="#about" class="brand" aria-label="Hao Liu home"><span class="mark" aria-hidden="true"></span>Hao Liu</a>
+<nav aria-label="Main navigation" id="navigation"><a href="#about" aria-current="location">About</a><a href="#news">News</a><a href="#publications">Publications</a></nav>
+<div class="controls"><button id="palette-button" type="button" aria-controls="colors" aria-expanded="false" aria-label="Compare color palettes"><span class="swatches" aria-hidden="true"></span><span class="picker-label">Colors</span><svg class="i down" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button id="theme" aria-label="Switch to dark mode"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg></button><button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><svg class="i menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+</div></header>
+<aside id="colors" aria-label="Choose a color palette">
+<div class="wrap collections" role="group" aria-label="Palette collections">
+<button data-collection="Tide">Tide</button>
+<button data-collection="Soft">Soft</button>
+<button data-collection="Trios">Trios</button>
+<button data-collection="Studio">Studio</button>
+<button data-collection="Blues">Blues</button>
+<button data-collection="Warm">Warm</button>
+<button data-collection="Classic">Classic</button>
+<button data-collection="All">All</button>
+</div>
+<div class="wrap choices" role="group" aria-label="Color palettes">
+<button data-option="tide" data-set="Soft" data-family="Tide"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Tide<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="tide-ink" data-set="Soft" data-family="Tide" data-variant><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Deep Ink<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="tide-glass" data-set="Soft" data-family="Tide" data-variant><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Sea Glass<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="tide-harbor" data-set="Soft" data-family="Tide" data-variant><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Harbor<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="tide-blue" data-set="Soft" data-family="Tide" data-variant><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Blue Hour<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="tide-fjord" data-set="Soft" data-family="Tide" data-variant><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Fjord<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="mist" data-set="Soft"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Mist<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="dawn" data-set="Soft"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Dawn<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="heather" data-set="Soft"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Heather<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="dune" data-set="Soft"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Dune<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="quince" data-set="Soft"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Quince<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="pacific" data-set="Trios"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Pacific<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="camellia" data-set="Trios"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Camellia<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="alpine" data-set="Trios"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Alpine<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="mosaic" data-set="Trios"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Mosaic<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="dusk" data-set="Trios"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Dusk<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="orchard" data-set="Trios"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Orchard<span class="trio-strip" aria-hidden="true"></span></button>
+<button data-option="linen" data-set="Studio"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Linen</button>
+<button data-option="riviera" data-set="Studio"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Riviera</button>
+<button data-option="petal" data-set="Studio"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Petal</button>
+<button data-option="sky" data-set="Studio"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Sky</button>
+<button data-option="klein" data-set="Studio"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Klein</button>
+<button data-option="nocturne" data-set="Studio"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Nocturne</button>
+<button data-option="navy" data-set="Blues"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Navy</button>
+<button data-option="delft" data-set="Blues"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Delft</button>
+<button data-option="cobalt" data-set="Blues"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Cobalt</button>
+<button data-option="glacier" data-set="Blues"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Glacier</button>
+<button data-option="indigo" data-set="Blues"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Indigo</button>
+<button data-option="aegean" data-set="Blues"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Aegean</button>
+<button data-option="bordeaux" data-set="Warm"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Bordeaux</button>
+<button data-option="espresso" data-set="Warm"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Espresso</button>
+<button data-option="rose" data-set="Warm"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Rose</button>
+<button data-option="terracotta" data-set="Warm"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Terracotta</button>
+<button data-option="saffron" data-set="Warm"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Saffron</button>
+<button data-option="plum" data-set="Warm"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Plum</button>
+<button data-option="jade" data-set="Classic"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Jade</button>
+<button data-option="olive" data-set="Classic"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Olive</button>
+<button data-option="eucalyptus" data-set="Classic"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Eucalyptus</button>
+<button data-option="iris" data-set="Classic"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Iris</button>
+<button data-option="slate" data-set="Classic"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Slate</button>
+<button data-option="ink" data-set="Classic"><span class="sample" aria-hidden="true">Hao Liu<span>.</span></span>Ink</button>
+</div>
+</aside>
+<main id="main">
+<section class="hero" aria-label="About Hao">
+<div class="wrap intro">
+<div class="bio">
+<h1>Hao Liu<span>.</span></h1>
+<div class="position">Applied Scientist at <a href="https://aws.amazon.com/">Amazon Web Services</a></div>
+<p>My research focuses on <a href="#post-training">post-training</a> and <a href="#self-improvement">recursive self-improvement</a> for language models and agents. I study how to derive training signals from successful and failed agent trajectories. My broader goal is to build agents that can evaluate and refine their own reasoning as they encounter new tasks.</p>
+<p>I earned my PhD in Computer Science at Washington University in St. Louis, where I was advised by <a href="https://engineering.washu.edu/faculty/Yixin-Chen.html">Professor Yixin Chen</a>. I developed and trained <a href="https://repository.library.washu.edu/eng_etds/1289/">graph foundation models</a> for few-shot and zero-shot learning, with a focus on multi-task training, self-supervised pretraining, and instruction tuning. Before my PhD, I studied mathematics at Beijing Normal University.</p>
+<div class="contacts">
+
+<a href="mailto:haoliu4221@gmail.com"><svg class="i mail" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM2 6l10 7 10-7"/></svg>Email</a><a href="https://scholar.google.com/citations?hl=en&amp;user=yZxKz0wAAAAJ"><svg class="i scholar" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9l11-6 11 6-11 6ZM5 12v5q7 6 14 0v-5m3-2v7"/></svg>Scholar</a><a href="https://github.com/Haoliu-cola"><svg class="i github" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-3.8c-4.3 1.4-4.3-2.2-6-2.7m12 6.5v-3.9c0-1-.3-1.6-.8-2 3.2-.4 6.4-1.6 6.4-7.1 0-1.4-.5-2.7-1.4-3.6.2-.6.6-2.1-.2-3.7-1.8 0-3.2 1-4.2 1.7a15 15 0 0 0-5.7 0C8.1 2.7 6.7 1.7 5 1.7c-.8 1.6-.4 3.1-.2 3.7A5.5 5.5 0 0 0 3.4 9c0 5.5 3.2 6.7 6.4 7.1-.5.4-.8 1.2-.8 2"/></svg>GitHub</a><a href="https://www.linkedin.com/in/hao-liu-929016161"><svg class="i linkedin" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h3.5v12H3ZM6.5 4.5a1.8 1.8 0 1 1-3.6 0 1.8 1.8 0 1 1 3.6 0M10 21V9h3.4v1.8C16 7 21 8.6 21 13.7V21h-3.5v-6.2c0-3.7-4-3.5-4 0V21Z"/></svg>LinkedIn</a><a class="cv" href="https://haoliu-cola.github.io/assets/pdf/Resume_of_Hao_Liu_03_26.pdf"><svg class="i file" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7ZM14 2v6h5M8 12h8m-8 4h6"/></svg>CV</a></div>
+</div>
+<figure class="portrait"><img src="assets/homepage/hao.jpg" width="1000" height="750" alt="Hao Liu outdoors on a sunny day" fetchpriority="high"><figcaption><svg class="i pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Seattle, WA</figcaption></figure>
+</div></section>
+<div class="wrap">
+<section class="news block" id="news">
+<div class="heading"><h2>News</h2><button id="more" aria-controls="older" aria-expanded="false"><span>All news</span><svg class="i down" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+<ul class="timeline" id="recent"><li data-kind="acceptance"><time datetime="2026-12">Dec 2026</time><span><a href="#scout">SCOUT</a>, <a href="#hermes">Hermes</a>, and <a href="#ptts">Planned Test-Time Scaling</a> were accepted at <strong>ICLR 2027</strong>. Many thanks to all my collaborators!</span></li>
+<li data-kind="release"><time datetime="2026-09">Sep 2026</time><span>With <a href="#scout">SCOUT</a>, we improve <b>on-policy distillation</b> by adapting the teacher to the student’s partial solutions.</span></li>
+<li data-kind="release"><time datetime="2026-09">Sep 2026</time><span>We introduce <a href="#milo">MILO</a>, a framework for <b>automated agent harness optimization</b> that evolves its own search strategy.</span></li></ul>
+<ul class="timeline" id="older" hidden><li data-kind="release"><time datetime="2026-09">Sep 2026</time><span>In <a href="#hermes">Hermes</a>, we show that training models for <b>contextual reasoning</b> improves test-time scaling.</span></li>
+<li data-kind="release"><time datetime="2026-09">Sep 2026</time><span>We introduce <a href="#ptts">Planned Test-Time Scaling</a>, a method for <b>coordinated parallel reasoning</b> that assigns each attempt a distinct approach to the same problem.</span></li>
+<li data-kind="milestone"><time datetime="2025-07">Jul 2025</time><span>I joined Amazon Web Services as an Applied Scientist in Seattle.</span></li>
+<li data-kind="milestone"><time datetime="2025-05">May 2025</time><span>I defended my dissertation, <a href="https://repository.library.washu.edu/eng_etds/1289/">Towards Graph Foundation Models: Few-shot and Zero-shot Learning on Graphs</a>, and celebrated my PhD graduation at WashU.</span></li>
+<li data-kind="acceptance"><time datetime="2025-01">Jan 2025</time><span><a href="#gofa">GOFA</a> was accepted at <strong>ICLR 2025</strong>.</span></li>
+<li data-kind="acceptance"><time datetime="2024-02">Feb 2024</time><span><a href="#cola">COLA</a> was accepted at <strong>The Web Conference 2024</strong>.</span></li>
+<li data-kind="acceptance"><time datetime="2024-01">Jan 2024</time><span><a href="#ofa">One for All</a> was accepted at <strong>ICLR 2024</strong> for a <strong>spotlight presentation</strong>.</span></li>
+<li data-kind="acceptance"><time datetime="2023-10">Oct 2023</time><span><a href="#tabcontrast">TabContrast</a> was accepted at the <a class="event" href="https://table-representation-learning.github.io/NeurIPS2023/">NeurIPS 2023 Table Representation Learning Workshop</a>.</span></li>
+<li data-kind="acceptance"><time datetime="2023-09">Sep 2023</time><span><a href="#mag">MAG-GNN</a> and <a href="#fwl">Rethinking Folklore Weisfeiler-Lehman</a> were accepted at <strong>NeurIPS 2023</strong>.</span></li></ul>
+</section>
+<section class="block" id="publications">
+<div class="heading"><h2>Publications</h2><a class="subtle" href="https://scholar.google.com/citations?hl=en&amp;user=yZxKz0wAAAAJ"><svg class="i scholar" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9l11-6 11 6-11 6ZM5 12v5q7 6 14 0v-5m3-2v7"/></svg>Google Scholar</a></div>
+<div class="filters" role="group" aria-label="Filter publications by topic"><button data-filter="Selected" aria-pressed="true">Selected</button><button data-filter="All papers" aria-pressed="false">All papers</button><button data-filter="Post-training" aria-pressed="false">Post-training</button><button data-filter="Recursive self-improvement" aria-pressed="false">Recursive self-improvement</button><button data-filter="Test-time scaling" aria-pressed="false">Test-time scaling</button><button data-filter="Graph learning" aria-pressed="false">Graph learning</button><button data-filter="Tabular &amp; clinical learning" aria-pressed="false">Tabular &amp; clinical learning</button></div>
+<div class="sr" role="status" id="count"></div>
+<div id="papers"><article class="publication " id="scout" data-topics="Post-training|Selected" ><button class="figure" aria-label="Enlarge SCOUT figure"><img loading="lazy" src="assets/homepage/scout.png" alt="Figure 2. Comparison of standard on-policy distillation and SCOUT, including the student and teacher updates."><svg class="i expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button><div class="description"><div class="meta"><b>SCOUT</b><span>ICLR 2027</span><small>On-policy distillation</small></div>
+ <h3><a href="https://arxiv.org/abs/2609.38360">On the Off-Policy Teacher in On-Policy Distillation</a></h3><div class="authors">Langlin Huang*, <strong>Hao Liu</strong>*, Mononito Goswami, Xinyu Li, Prithwish Jana, Nikos Kanakaris, Patrick Blöbaum, Purak Jain <span class="equal">* Equal contribution</span></div>
+ <p>The further a student gets into a solution, the harder it can be for a teacher to finish it correctly. SCOUT trains the teacher on these partial solutions as the student learns.</p><div class="actions"><a href="https://shrango.github.io/scout/"><svg class="i globe" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg>Project</a><a href="https://arxiv.org/abs/2609.38360"><svg class="i file" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7ZM14 2v6h5M8 12h8m-8 4h6"/></svg>Paper</a><button class="citebtn"><svg class="i cite" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6v7q0 4-5 5l-1-2q3-1 3-3H4ZM14 7h6v7q0 4-5 5l-1-2q3-1 3-3h-3Z"/></svg>BibTeX</button><template>@inproceedings{huang2027scout,
+  title = {{On the Off-Policy Teacher in On-Policy Distillation}},
+  author = {Langlin Huang and Hao Liu and Mononito Goswami and Xinyu Li and Prithwish Jana and Nikos Kanakaris and Patrick Blöbaum and Purak Jain},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  url = {https://arxiv.org/abs/2609.38360}
+}</template></div><details><summary>Read more <svg class="i down" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>We use reinforcement learning to reward the teacher for completing the student’s reasoning correctly. The student learns from better feedback and improves at both math and coding.</p></details></div></article><article class="publication " id="hermes" data-topics="Post-training|Test-time scaling|Selected" ><button class="figure" aria-label="Enlarge HERMES figure"><img loading="lazy" src="assets/homepage/hermes.png" alt="Figure 1. The Hermes architecture, with branching context windows, digestion, and search."><svg class="i expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button><div class="description"><div class="meta"><b>Hermes</b><span>ICLR 2027</span><small>Contextual reasoning</small></div>
+ <h3><a href="https://arxiv.org/abs/2609.38332">Hermes: Learning Contextual Reasoning Unlocks Test-Time Scaling</a></h3><div class="authors">Xinyu Li*, Mononito Goswami*, <strong>Hao Liu</strong>, Nikos Kanakaris, Langlin Huang, Prithwish Jana, Patrick Blöbaum, Purak Jain <span class="equal">* Equal contribution</span></div>
+ <p>Hermes lets models decide when to open a new context window and what to carry forward. Learning these decisions helps models use additional test-time compute more effectively.</p><div class="actions"><a href="https://rachellxy.github.io/blog/2026/hermes"><svg class="i globe" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg>Project</a><a href="https://arxiv.org/abs/2609.38332"><svg class="i file" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7ZM14 2v6h5M8 12h8m-8 4h6"/></svg>Paper</a><button class="citebtn"><svg class="i cite" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6v7q0 4-5 5l-1-2q3-1 3-3H4ZM14 7h6v7q0 4-5 5l-1-2q3-1 3-3h-3Z"/></svg>BibTeX</button><template>@inproceedings{li2027hermes,
+  title = {{Hermes: Learning Contextual Reasoning Unlocks Test-Time Scaling}},
+  author = {Xinyu Li and Mononito Goswami and Hao Liu and Nikos Kanakaris and Langlin Huang and Prithwish Jana and Patrick Blöbaum and Purak Jain},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  url = {https://arxiv.org/abs/2609.38332}
+}</template></div><details><summary>Read more <svg class="i down" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>We combine supervised fine-tuning and reinforcement learning to teach models to adapt their strategy as a solution unfolds. The gains extend to larger inference budgets than those seen during training.</p></details></div></article><article class="publication " id="ptts" data-topics="Test-time scaling|Post-training|Selected" ><button class="figure" aria-label="Enlarge PTTS figure"><img loading="lazy" src="assets/homepage/ptts.png" alt="Figure 1. Repeated sampling and planned test-time scaling, with accuracy and efficiency comparisons on AIME."><svg class="i expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button><div class="description"><div class="meta"><b>PTTS</b><span>ICLR 2027</span><small>Coordinated parallel reasoning</small></div>
+ <h3><a href="https://arxiv.org/abs/2609.27374">Planned Test-Time Scaling with Coordinated Reasoning Paths</a></h3><div class="authors">Xueqing Wu*, Langxing Bai*, Hritik Bansal, Po-Nien Kung, Shuo Li, <strong>Hao Liu</strong>, Nanyun Peng, Kai-Wei Chang <span class="equal">* Equal contribution</span></div>
+ <p>Independent attempts often repeat the same mistake. A planner gives each attempt a different approach to explore.</p><div class="actions"><a href="https://arxiv.org/abs/2609.27374"><svg class="i file" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7ZM14 2v6h5M8 12h8m-8 4h6"/></svg>Paper</a><a href="https://github.com/shirley-wu/planned-test-time-scaling"><svg class="i github" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-3.8c-4.3 1.4-4.3-2.2-6-2.7m12 6.5v-3.9c0-1-.3-1.6-.8-2 3.2-.4 6.4-1.6 6.4-7.1 0-1.4-.5-2.7-1.4-3.6.2-.6.6-2.1-.2-3.7-1.8 0-3.2 1-4.2 1.7a15 15 0 0 0-5.7 0C8.1 2.7 6.7 1.7 5 1.7c-.8 1.6-.4 3.1-.2 3.7A5.5 5.5 0 0 0 3.4 9c0 5.5 3.2 6.7 6.4 7.1-.5.4-.8 1.2-.8 2"/></svg>Code</a><button class="citebtn"><svg class="i cite" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6v7q0 4-5 5l-1-2q3-1 3-3H4ZM14 7h6v7q0 4-5 5l-1-2q3-1 3-3h-3Z"/></svg>BibTeX</button><template>@inproceedings{wu2027ptts,
+  title = {{Planned Test-Time Scaling with Coordinated Reasoning Paths}},
+  author = {Xueqing Wu and Langxing Bai and Hritik Bansal and Po-Nien Kung and Shuo Li and Hao Liu and Nanyun Peng and Kai-Wei Chang},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  url = {https://arxiv.org/abs/2609.27374}
+}</template></div><details><summary>Read more <svg class="i down" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>We train the planner with reinforcement learning while keeping the model that solves each problem fixed. Coordinating the plans increases the chance that at least one attempt succeeds.</p></details></div></article><article class="publication " id="milo" data-topics="Recursive self-improvement|Selected" ><button class="figure" aria-label="Enlarge MILO figure"><img loading="lazy" src="assets/homepage/milo.png" alt="Figure 1. MILO’s inner harness evolution loop and outer orchestration loop."><svg class="i expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button><div class="description"><div class="meta"><b>MILO</b><span>arXiv 2026</span><small>Automated agent harness optimization</small></div>
+ <h3><a href="https://arxiv.org/abs/2609.38349">MILO: Automated Harness Discovery via Orchestrated Multi-Agent Evolution</a></h3><div class="authors">Prithwish Jana, Mononito Goswami, <strong>Hao Liu</strong>, Xinyu Li, Langlin Huang, Zhehui Huang, Zhishen Huang, Patrick Blöbaum, Anoop Deoras, Purak Jain, Nikos Kanakaris, Sahika Genc </div>
+ <p>MILO applies recursive self-improvement to agent design. It uses failed runs and rejected edits to refine both the agent’s harness and the strategy used to improve it.</p><div class="actions"><a href="https://jprithwish.github.io/MILO/"><svg class="i globe" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg>Project</a><a href="https://arxiv.org/abs/2609.38349"><svg class="i file" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7ZM14 2v6h5M8 12h8m-8 4h6"/></svg>Paper</a><button class="citebtn"><svg class="i cite" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6v7q0 4-5 5l-1-2q3-1 3-3H4ZM14 7h6v7q0 4-5 5l-1-2q3-1 3-3h-3Z"/></svg>BibTeX</button><template>@article{jana2026milo,
+  title = {{MILO: Automated Harness Discovery via Orchestrated Multi-Agent Evolution}},
+  author = {Prithwish Jana and Mononito Goswami and Hao Liu and Xinyu Li and Langlin Huang and Zhehui Huang and Zhishen Huang and Patrick Blöbaum and Anoop Deoras and Purak Jain and Nikos Kanakaris and Sahika Genc},
+  journal = {arXiv preprint arXiv:2609.38349},
+  year = {2026},
+  url = {https://arxiv.org/abs/2609.38349}
+}</template></div><details><summary>Read more <svg class="i down" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>MILO keeps a record of rejected changes so future searches can avoid repeating mistakes. In one experiment, the weakest starting design eventually produced the strongest agent harness.</p></details></div></article><article class="publication " id="gofa" data-topics="Graph learning" hidden><button class="figure" aria-label="Enlarge GOFA figure"><img loading="lazy" src="assets/homepage/gofa.png" alt="GOFA task examples from the paper."><svg class="i expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button><div class="description"><div class="meta"><span>ICLR 2025</span><small>Graph foundation models</small></div>
+ <h3><a href="https://arxiv.org/abs/2407.09709">GOFA: A Generative One-For-All Model for Joint Graph Language Modeling</a></h3><div class="authors">Lecheng Kong*, Jiarui Feng*, <strong>Hao Liu</strong>*, Chengsong Huang, Jiaxin Huang, Yixin Chen, Muhan Zhang <span class="equal">* Equal contribution</span></div>
+ <p>GOFA interleaves graph and language model layers so that a model can use graph structure to generate free-form answers.</p><div class="actions"><a href="https://arxiv.org/abs/2407.09709"><svg class="i file" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7ZM14 2v6h5M8 12h8m-8 4h6"/></svg>Paper</a><a href="https://github.com/JiaruiFeng/GOFA"><svg class="i github" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-3.8c-4.3 1.4-4.3-2.2-6-2.7m12 6.5v-3.9c0-1-.3-1.6-.8-2 3.2-.4 6.4-1.6 6.4-7.1 0-1.4-.5-2.7-1.4-3.6.2-.6.6-2.1-.2-3.7-1.8 0-3.2 1-4.2 1.7a15 15 0 0 0-5.7 0C8.1 2.7 6.7 1.7 5 1.7c-.8 1.6-.4 3.1-.2 3.7A5.5 5.5 0 0 0 3.4 9c0 5.5 3.2 6.7 6.4 7.1-.5.4-.8 1.2-.8 2"/></svg>Code</a><button class="citebtn"><svg class="i cite" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6v7q0 4-5 5l-1-2q3-1 3-3H4ZM14 7h6v7q0 4-5 5l-1-2q3-1 3-3h-3Z"/></svg>BibTeX</button><template>@inproceedings{kong2025gofa,
+  title = {{GOFA: A Generative One-For-All Model for Joint Graph Language Modeling}},
+  author = {Lecheng Kong and Jiarui Feng and Hao Liu and Chengsong Huang and Jiaxin Huang and Yixin Chen and Muhan Zhang},
+  booktitle = {International Conference on Learning Representations},
+  year = {2025},
+  url = {https://arxiv.org/abs/2407.09709}
+}</template></div></div></article><article class="publication " id="ofa" data-topics="Graph learning" hidden><button class="figure" aria-label="Enlarge OFA figure"><img loading="lazy" src="assets/homepage/ofa.png" alt="The shared graph classification format used by One for All."><svg class="i expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button><div class="description"><div class="meta"><span>ICLR 2024 · Spotlight</span><small>Graph foundation models</small></div>
+ <h3><a href="https://arxiv.org/abs/2310.00149">One for All: Towards Training One Graph Model for All Classification Tasks</a></h3><div class="authors"><strong>Hao Liu</strong>*, Jiarui Feng*, Lecheng Kong*, Ningyue Liang, Dacheng Tao, Yixin Chen, Muhan Zhang <span class="equal">* Equal contribution</span></div>
+ <p>Representing different prediction tasks in a common format lets one model classify nodes, links, and entire graphs across domains.</p><div class="actions"><a href="https://arxiv.org/abs/2310.00149"><svg class="i file" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7ZM14 2v6h5M8 12h8m-8 4h6"/></svg>Paper</a><a href="https://github.com/LechengKong/OneForAll"><svg class="i github" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-3.8c-4.3 1.4-4.3-2.2-6-2.7m12 6.5v-3.9c0-1-.3-1.6-.8-2 3.2-.4 6.4-1.6 6.4-7.1 0-1.4-.5-2.7-1.4-3.6.2-.6.6-2.1-.2-3.7-1.8 0-3.2 1-4.2 1.7a15 15 0 0 0-5.7 0C8.1 2.7 6.7 1.7 5 1.7c-.8 1.6-.4 3.1-.2 3.7A5.5 5.5 0 0 0 3.4 9c0 5.5 3.2 6.7 6.4 7.1-.5.4-.8 1.2-.8 2"/></svg>Code</a><a href="https://haoliu-cola.github.io/assets/pdf/OFA_slides.pdf"><svg class="i file" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7ZM14 2v6h5M8 12h8m-8 4h6"/></svg>Slides</a><button class="citebtn"><svg class="i cite" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6v7q0 4-5 5l-1-2q3-1 3-3H4ZM14 7h6v7q0 4-5 5l-1-2q3-1 3-3h-3Z"/></svg>BibTeX</button><template>@inproceedings{liu2024ofa,
+  title = {{One for All: Towards Training One Graph Model for All Classification Tasks}},
+  author = {Hao Liu and Jiarui Feng and Lecheng Kong and Ningyue Liang and Dacheng Tao and Yixin Chen and Muhan Zhang},
+  booktitle = {International Conference on Learning Representations},
+  year = {2024},
+  url = {https://arxiv.org/abs/2310.00149}
+}</template></div></div></article><article class="publication " id="cola" data-topics="Graph learning" hidden><button class="figure" aria-label="Enlarge COLA figure"><img loading="lazy" src="assets/homepage/cola.png" alt="Overview of COLA for few-shot node classification."><svg class="i expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button><div class="description"><div class="meta"><span>The Web Conference 2024</span><small>Few-shot graph learning</small></div>
+ <h3><a href="https://arxiv.org/abs/2309.10376">Graph Contrastive Learning Meets Graph Meta Learning: A Unified Method for Few-shot Node Tasks</a></h3><div class="authors"><strong>Hao Liu</strong>, Jiarui Feng, Lecheng Kong, Dacheng Tao, Yixin Chen, Muhan Zhang </div>
+ <p>COLA connects graph contrastive learning and meta-learning to classify nodes with very few labeled examples.</p><div class="actions"><a href="https://arxiv.org/abs/2309.10376"><svg class="i file" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7ZM14 2v6h5M8 12h8m-8 4h6"/></svg>Paper</a><a href="https://github.com/Haoliu-cola/COLA"><svg class="i github" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-3.8c-4.3 1.4-4.3-2.2-6-2.7m12 6.5v-3.9c0-1-.3-1.6-.8-2 3.2-.4 6.4-1.6 6.4-7.1 0-1.4-.5-2.7-1.4-3.6.2-.6.6-2.1-.2-3.7-1.8 0-3.2 1-4.2 1.7a15 15 0 0 0-5.7 0C8.1 2.7 6.7 1.7 5 1.7c-.8 1.6-.4 3.1-.2 3.7A5.5 5.5 0 0 0 3.4 9c0 5.5 3.2 6.7 6.4 7.1-.5.4-.8 1.2-.8 2"/></svg>Code</a><button class="citebtn"><svg class="i cite" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6v7q0 4-5 5l-1-2q3-1 3-3H4ZM14 7h6v7q0 4-5 5l-1-2q3-1 3-3h-3Z"/></svg>BibTeX</button><template>@inproceedings{liu2024cola,
+  title = {{Graph Contrastive Learning Meets Graph Meta Learning: A Unified Method for Few-shot Node Tasks}},
+  author = {Hao Liu and Jiarui Feng and Lecheng Kong and Dacheng Tao and Yixin Chen and Muhan Zhang},
+  booktitle = {The Web Conference},
+  year = {2024},
+  url = {https://arxiv.org/abs/2309.10376}
+}</template></div></div></article><article class="publication " id="taglas" data-topics="Graph learning" hidden><button class="figure" aria-label="Enlarge TAGLAS figure"><img loading="lazy" src="assets/homepage/taglas.png" alt="Overview of TAGLAS datasets and tasks."><svg class="i expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button><div class="description"><div class="meta"><span>arXiv 2024</span><small>Graph benchmarks</small></div>
+ <h3><a href="https://arxiv.org/abs/2406.14683">TAGLAS: An Atlas of Text-Attributed Graph Datasets in the Era of Large Graph and Language Models</a></h3><div class="authors">Jiarui Feng, <strong>Hao Liu</strong>, Lecheng Kong, Mingfang Zhu, Yixin Chen, Muhan Zhang </div>
+ <p>A shared collection of graph datasets and benchmarks makes it easier to compare models that learn from text and structure.</p><div class="actions"><a href="https://arxiv.org/abs/2406.14683"><svg class="i file" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7ZM14 2v6h5M8 12h8m-8 4h6"/></svg>Paper</a><a href="https://github.com/JiaruiFeng/TAGLAS"><svg class="i github" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-3.8c-4.3 1.4-4.3-2.2-6-2.7m12 6.5v-3.9c0-1-.3-1.6-.8-2 3.2-.4 6.4-1.6 6.4-7.1 0-1.4-.5-2.7-1.4-3.6.2-.6.6-2.1-.2-3.7-1.8 0-3.2 1-4.2 1.7a15 15 0 0 0-5.7 0C8.1 2.7 6.7 1.7 5 1.7c-.8 1.6-.4 3.1-.2 3.7A5.5 5.5 0 0 0 3.4 9c0 5.5 3.2 6.7 6.4 7.1-.5.4-.8 1.2-.8 2"/></svg>Code</a><button class="citebtn"><svg class="i cite" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6v7q0 4-5 5l-1-2q3-1 3-3H4ZM14 7h6v7q0 4-5 5l-1-2q3-1 3-3h-3Z"/></svg>BibTeX</button><template>@article{feng2024taglas,
+  title = {{TAGLAS: An Atlas of Text-Attributed Graph Datasets in the Era of Large Graph and Language Models}},
+  author = {Jiarui Feng and Hao Liu and Lecheng Kong and Mingfang Zhu and Yixin Chen and Muhan Zhang},
+  journal = {arXiv preprint arXiv:2406.14683},
+  year = {2024},
+  url = {https://arxiv.org/abs/2406.14683}
+}</template></div></div></article><article class="publication plain" id="tabcontrast" data-topics="Tabular &amp; clinical learning" hidden><div class="description"><div class="meta"><span>NeurIPS 2023 · TRL Workshop</span><small>Tabular contrastive learning</small></div>
+ <h3><a href="https://openreview.net/forum?id=rSuRu22bbN">TabContrast: A Local-Global Level Method for Tabular Contrastive Learning</a></h3><div class="authors"><strong>Hao Liu</strong>, Yixin Chen, Bradley Fritz, Christopher King </div>
+ <p>We study how to choose positive and negative pairs for contrastive learning by clustering examples within subsets of a table’s features.</p><div class="actions"><a href="https://openreview.net/forum?id=rSuRu22bbN"><svg class="i file" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7ZM14 2v6h5M8 12h8m-8 4h6"/></svg>Paper</a><button class="citebtn"><svg class="i cite" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6v7q0 4-5 5l-1-2q3-1 3-3H4ZM14 7h6v7q0 4-5 5l-1-2q3-1 3-3h-3Z"/></svg>BibTeX</button><template>@inproceedings{liu2023tabcontrast,
+  title = {{TabContrast: A Local-Global Level Method for Tabular Contrastive Learning}},
+  author = {Hao Liu and Yixin Chen and Bradley Fritz and Christopher King},
+  booktitle = {NeurIPS Workshop on Table Representation Learning},
+  year = {2023},
+  url = {https://openreview.net/forum?id=rSuRu22bbN}
+}</template></div></div></article><article class="publication " id="taml" data-topics="Tabular &amp; clinical learning" hidden><button class="figure" aria-label="Enlarge TAML figure"><img loading="lazy" src="assets/homepage/taml.png" alt="Figure 1. Decomposition of clinical prediction into reference and time-associated tasks."><svg class="i expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button><div class="description"><div class="meta"><span>arXiv 2023</span><small>Clinical prediction</small></div>
+ <h3><a href="https://arxiv.org/abs/2303.02570">Time Associated Meta Learning for Clinical Prediction</a></h3><div class="authors"><strong>Hao Liu</strong>, Muhan Zhang, Zehao Dong, Lecheng Kong, Yixin Chen, Bradley Fritz, Dacheng Tao, Christopher King </div>
+ <p>Predicting the same event over different time horizons creates a set of related tasks. We use meta-learning to share information between them when positive examples are scarce.</p><div class="actions"><a href="https://arxiv.org/abs/2303.02570"><svg class="i file" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7ZM14 2v6h5M8 12h8m-8 4h6"/></svg>Paper</a><a href="https://github.com/Haoliu-cola/Meta-EHR"><svg class="i github" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-3.8c-4.3 1.4-4.3-2.2-6-2.7m12 6.5v-3.9c0-1-.3-1.6-.8-2 3.2-.4 6.4-1.6 6.4-7.1 0-1.4-.5-2.7-1.4-3.6.2-.6.6-2.1-.2-3.7-1.8 0-3.2 1-4.2 1.7a15 15 0 0 0-5.7 0C8.1 2.7 6.7 1.7 5 1.7c-.8 1.6-.4 3.1-.2 3.7A5.5 5.5 0 0 0 3.4 9c0 5.5 3.2 6.7 6.4 7.1-.5.4-.8 1.2-.8 2"/></svg>Code</a><button class="citebtn"><svg class="i cite" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6v7q0 4-5 5l-1-2q3-1 3-3H4ZM14 7h6v7q0 4-5 5l-1-2q3-1 3-3h-3Z"/></svg>BibTeX</button><template>@article{liu2023taml,
+  title = {{Time Associated Meta Learning for Clinical Prediction}},
+  author = {Hao Liu and Muhan Zhang and Zehao Dong and Lecheng Kong and Yixin Chen and Bradley Fritz and Dacheng Tao and Christopher King},
+  journal = {arXiv preprint arXiv:2303.02570},
+  year = {2023},
+  url = {https://arxiv.org/abs/2303.02570}
+}</template></div></div></article><article class="publication " id="mag" data-topics="Graph learning" hidden><button class="figure" aria-label="Enlarge MAG figure"><img loading="lazy" src="assets/homepage/mag.png" alt="Figure 3. The MAG-GNN pipeline for updating node tuples using reinforcement learning."><svg class="i expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button><div class="description"><div class="meta"><span>NeurIPS 2023</span><small>Reinforcement learning on graphs</small></div>
+ <h3><a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/2788b4cdf421e03650868cc4184bfed8-Abstract-Conference.html">MAG-GNN: Reinforcement Learning Boosted Graph Neural Network</a></h3><div class="authors">Lecheng Kong, Jiarui Feng, <strong>Hao Liu</strong>, Dacheng Tao, Yixin Chen, Muhan Zhang </div>
+ <p>A learned policy chooses informative subgraphs, reducing the need to enumerate them all.</p><div class="actions"><a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/2788b4cdf421e03650868cc4184bfed8-Abstract-Conference.html"><svg class="i file" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7ZM14 2v6h5M8 12h8m-8 4h6"/></svg>Paper</a><button class="citebtn"><svg class="i cite" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6v7q0 4-5 5l-1-2q3-1 3-3H4ZM14 7h6v7q0 4-5 5l-1-2q3-1 3-3h-3Z"/></svg>BibTeX</button><template>@inproceedings{kong2023mag,
+  title = {{MAG-GNN: Reinforcement Learning Boosted Graph Neural Network}},
+  author = {Lecheng Kong and Jiarui Feng and Hao Liu and Dacheng Tao and Yixin Chen and Muhan Zhang},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year = {2023},
+  url = {https://proceedings.neurips.cc/paper_files/paper/2023/hash/2788b4cdf421e03650868cc4184bfed8-Abstract-Conference.html}
+}</template></div></div></article><article class="publication " id="fwl" data-topics="Graph learning" hidden><button class="figure" aria-label="Enlarge FWL figure"><img loading="lazy" src="assets/homepage/fwl.png" alt="Figure 1. Constructing a neighborhood tuple and the higher-order structures it captures."><svg class="i expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button><div class="description"><div class="meta"><span>NeurIPS 2023</span><small>Graph expressivity</small></div>
+ <h3><a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/1cac8326ce3fbe79171db9754211530c-Abstract-Conference.html">Extending the Design Space of Graph Neural Networks by Rethinking Folklore Weisfeiler-Lehman</a></h3><div class="authors">Jiarui Feng, Lecheng Kong, <strong>Hao Liu</strong>, Dacheng Tao, Fuhai Li, Muhan Zhang, Yixin Chen </div>
+ <p>We show how to make graph neural networks more expressive while holding the order of their memory cost fixed.</p><div class="actions"><a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/1cac8326ce3fbe79171db9754211530c-Abstract-Conference.html"><svg class="i file" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7ZM14 2v6h5M8 12h8m-8 4h6"/></svg>Paper</a><button class="citebtn"><svg class="i cite" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6v7q0 4-5 5l-1-2q3-1 3-3H4ZM14 7h6v7q0 4-5 5l-1-2q3-1 3-3h-3Z"/></svg>BibTeX</button><template>@inproceedings{feng2023fwl,
+  title = {{Extending the Design Space of Graph Neural Networks by Rethinking Folklore Weisfeiler-Lehman}},
+  author = {Jiarui Feng and Lecheng Kong and Hao Liu and Dacheng Tao and Fuhai Li and Muhan Zhang and Yixin Chen},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year = {2023},
+  url = {https://proceedings.neurips.cc/paper_files/paper/2023/hash/1cac8326ce3fbe79171db9754211530c-Abstract-Conference.html}
+}</template></div></div></article></div>
+<button class="showall" id="showall">View all 12 publications <svg class="i down" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+</section>
+<section class="block" id="puzzle" aria-labelledby="pause-title" hidden>
+<div class="heading">
+<h2 id="pause-title">Puzzle Break</h2>
+<div class="pause-links"><button type="button" id="latest" hidden>This month</button>
+<button id="archive-open" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg>Puzzle archive</button></div>
+</div>
+<p class="pause-intro">I love a good logic puzzle, so I’m sharing a new one here each month.</p>
+<section id="monthly" aria-labelledby="edition-name" class="bridges">
+<div class="edition-copy">
+<svg viewBox="0 0 440 176" id="season" aria-hidden="true"></svg>
+<p id="edition-date"></p>
+<h3 id="edition-name"></h3>
+<p id="edition-goal"></p>
+<ul id="edition-rules"></ul>
+</div>
+<div class="bridge-game">
+<div class="bridge-header">
+<div class="bridge-levels" role="group" aria-label="Monthly difficulty">
+<button type="button" data-tier="0" aria-pressed="true">Hard</button>
+<button type="button" data-tier="1" aria-pressed="false">Expert</button>
+</div>
+<span id="monthly-count"></span>
+</div>
+<div id="monthly-board" role="group" aria-label="Monthly board" aria-describedby="edition-goal edition-rules monthly-help"></div>
+<div class="bridge-tools">
+<button type="button" id="monthly-undo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h11a5 5 0 1 1 0 10h-2"/></svg>Undo</button>
+<button type="button" id="monthly-reset"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 1 6"/></svg>Reset</button>
+<button type="button" id="monthly-check"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Check</button>
+</div>
+<p id="monthly-help"></p>
+<p id="monthly-message" role="status" aria-live="polite"></p>
+</div>
+</section>
+<section class="bridges" id="bridge-edition" aria-labelledby="bridges-title" hidden>
+<div class="bridges-copy">
+<svg class="bridge-coast" viewBox="0 19 504 225" aria-hidden="true" focusable="false">
+<defs>
+ <linearGradient id="bridge-fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".14" stop-color="white"/><stop offset=".86" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ <mask id="bridge-coast"><rect width="504" height="270" fill="url(#bridge-fade)"/></mask>
+</defs>
+<g mask="url(#bridge-coast)">
+ <circle cx="110" cy="89" r="31" fill="var(--sun)" opacity=".56"/>
+ <path d="M0 128 40 112 57 116 83 102 97 106 115 103 142 112 176 112 218 141 282 116 306 111 338 86 349 85 360 77 377 82 403 105 450 120 504 110V187H0Z" fill="var(--link)" opacity=".10"/>
+ <path d="M307 111 338 86 349 85 360 77 377 82 404 106 377 92 383 100 359 86 350 94 352 89 337 99 341 91Z" fill="var(--bg)" opacity=".85"/>
+ <path d="M0 157 28 145 53 137 61 140 100 133 140 148 175 137 255 157 326 131 359 120 375 123 401 113 453 122 504 115V188H0Z" fill="var(--ink)" opacity=".09"/>
+ <g fill="var(--ink)" opacity=".31">
+  <path d="M297 187v-22h20v-12h18v-12h4v-6h11v26h8v-23h11v-18h12v24h7v-8h8v51zm99 0v-28h11v-13h7v12h18v-24h11v-13h10v-7h3v7h4v26h10v-16h14v21h20v35z"/>
+  <path d="M419 49 421 73 429 74 432 79 445 82 438 86 433 87 430 93 408 93 405 87 400 86 393 82 406 79 409 74 417 73Z"/>
+  <path d="M409 92Q420 116 403 173H409Q422 118 413 92M429 92Q418 116 435 173H429Q416 118 425 92M418 91h2v74h-2Z"/>
+ </g>
+ <path d="M0 181q52-9 113 2t115 1 103-2 173-2v10H0Z" fill="var(--ink)" opacity=".19"/>
+ <g stroke="var(--ink)" fill="none" stroke-linecap="round" stroke-width="2">
+ <path d="M29 208h65m-32 10h68m-36 11h38m-2 13h48m145-12h65m-21-26h81m-30 10h53M188 253h88m9-12h34m-111-5h45M4 190h496" opacity=".22"/>
+ <path d="M104 53q7-2 12 5 1-7 10-9m8 22q6-2 11 3 1-6 6-7m-15-30q5-1 8 3 1-4 6-6" opacity=".55"/>
+ </g>
+</g>
+<g fill="var(--ink)" opacity=".8">
+<path d="M175 195H269L252 210H190Z"/>
+<path d="M220 190V105L181 190Z" fill="var(--link)"/>
+<path d="M225 190V117L263 190Z" fill="var(--sun)"/>
+<path d="M220 102V88L243 94Z" fill="var(--accent)"/>
+</g></svg>
+<h3 id="bridges-title">Bridges of Puget Sound</h3>
+<p>A game of <em>Hashi</em> inspired by the islands around Seattle.</p>
+<p id="bridge-goal">Connect <strong>all the islands</strong> in one network. Each number tells you how many bridges must touch that island.</p>
+<ul id="bridge-rules">
+<li>Build horizontally or vertically between neighboring islands.</li>
+<li>Use up to two bridges per pair. Bridges can’t cross or pass through an island.</li>
+</ul>
+</div>
+<div class="bridge-game">
+<div class="bridge-header">
+<div class="bridge-levels" role="group" aria-label="Difficulty">
+<button type="button" data-board="0" aria-pressed="true">Hard</button>
+<button type="button" data-board="1" aria-pressed="false">Expert</button>
+</div>
+<span id="bridge-count"></span>
+</div>
+<div class="bridge-board" role="group" aria-label="Island puzzle" aria-describedby="bridge-goal bridge-rules bridge-help" aria-keyshortcuts="Escape">
+<svg id="bridge-map" aria-hidden="true"></svg>
+</div>
+<div class="bridge-tools">
+<button type="button" id="bridge-undo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h11a5 5 0 1 1 0 10h-2"/></svg>Undo</button>
+<button type="button" id="bridge-reset"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 1 6"/></svg>Reset</button>
+<button type="button" id="bridge-check"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Check</button>
+</div>
+<p id="bridge-help">Tap two islands to build. Repeat to double or remove a bridge.</p>
+<p id="bridge-status" role="status" aria-live="polite"></p>
+</div>
+</section>
+<section class="sail" id="boat-edition" aria-labelledby="sail-title" hidden>
+<div class="sail-copy">
+<h3 id="sail-title">One stroke on Puget Sound</h3>
+<p id="sail-intro">Can you trace every line of the sailboat exactly once?</p>
+<p id="sail-status" role="status" aria-live="polite"></p>
+<div class="sail-tools">
+<button id="sail-hint" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M9 15c0-3-3-3-3-7a6 6 0 1 1 12 0c0 4-3 4-3 7z"/></svg>Hint</button>
+<button id="sail-undo" type="button" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12" transform="translate(0 -1)"/></svg>Undo</button>
+<button id="sail-reset" type="button" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 1 6"/></svg>Reset</button>
+</div>
+</div>
+<div class="sail-scene" role="group" aria-label="Sailboat graph" aria-describedby="sail-intro sail-status">
+<svg viewBox="0 0 504 270" aria-hidden="true" focusable="false">
+<defs>
+ <linearGradient id="sail-fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".14" stop-color="white"/><stop offset=".86" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ <mask id="sail-coast"><rect width="504" height="270" fill="url(#sail-fade)"/></mask>
+</defs>
+<g mask="url(#sail-coast)">
+ <circle cx="110" cy="89" r="31" fill="var(--sun)" opacity=".56"/>
+ <path d="M0 128 40 112 57 116 83 102 97 106 115 103 142 112 176 112 218 141 282 116 306 111 338 86 349 85 360 77 377 82 403 105 450 120 504 110V187H0Z" fill="var(--link)" opacity=".10"/>
+ <path d="M307 111 338 86 349 85 360 77 377 82 404 106 377 92 383 100 359 86 350 94 352 89 337 99 341 91Z" fill="var(--bg)" opacity=".85"/>
+ <path d="M0 157 28 145 53 137 61 140 100 133 140 148 175 137 255 157 326 131 359 120 375 123 401 113 453 122 504 115V188H0Z" fill="var(--ink)" opacity=".09"/>
+ <g fill="var(--ink)" opacity=".31">
+  <path d="M297 187v-22h20v-12h18v-12h4v-6h11v26h8v-23h11v-18h12v24h7v-8h8v51zm99 0v-28h11v-13h7v12h18v-24h11v-13h10v-7h3v7h4v26h10v-16h14v21h20v35z"/>
+  <path d="M419 49 421 73 429 74 432 79 445 82 438 86 433 87 430 93 408 93 405 87 400 86 393 82 406 79 409 74 417 73Z"/>
+  <path d="M409 92Q420 116 403 173H409Q422 118 413 92M429 92Q418 116 435 173H429Q416 118 425 92M418 91h2v74h-2Z"/>
+ </g>
+ <path d="M0 181q52-9 113 2t115 1 103-2 173-2v10H0Z" fill="var(--ink)" opacity=".19"/>
+ <g stroke="var(--ink)" fill="none" stroke-linecap="round" stroke-width="2">
+ <path d="M29 208h65m-32 10h68m-36 11h38m-2 13h48m145-12h65m-21-26h81m-30 10h53M188 253h88m9-12h34m-111-5h45M4 190h496" opacity=".22"/>
+ <path d="M104 53q7-2 12 5 1-7 10-9m8 22q6-2 11 3 1-6 6-7m-15-30q5-1 8 3 1-4 6-6" opacity=".55"/>
+ </g>
+</g>
+<path fill="var(--bg)" d="M92 167 183 76 228 167V32L364 167 314 222H142Z"/>
+<path class="sail-cloth" d="M92 167 183 76 228 167Z" fill="var(--support,var(--link))"/>
+<path class="sail-cloth" d="M228 167 228 32 364 167Z" fill="var(--base,var(--ink))"/>
+<path class="sail-hull" d="M92 167H364L314 222H142Z" fill="var(--sun)"/>
+<g id="sail-lines"></g>
+</svg>
+</div>
+</section>
+<dialog id="archive" aria-labelledby="archive-title">
+<div class="heading"><h3 id="archive-title">Puzzle archive</h3><button type="button" id="archive-close" aria-label="Close archive"><svg class="i close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div id="edition-list"></div>
+<p class="archive-note">Progress is saved in this browser.</p>
+</dialog>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><div><h2>Get in touch</h2><p>I’m always happy to talk about post-training, agents, and learning from experience.</p><a href="mailto:haoliu4221@gmail.com">haoliu4221@gmail.com</a></div><div class="end">© Hao Liu · Seattle, WA</div></div></footer>
+<dialog id="dialog" aria-labelledby="dialog-heading"><div class="heading"><h3 id="dialog-heading">Paper</h3><button aria-label="Close dialog" id="close"><svg class="i close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="contents"></div></dialog>
+</body></html>
